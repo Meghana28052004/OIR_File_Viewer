@@ -1,0 +1,50 @@
+Jun 15, 2026 7:30:25 PM com.oirviewer.service.AppLogger publish
+INFO: Application started.
+Jun 15, 2026 7:30:38 PM com.oirviewer.service.AppLogger publish
+INFO: Reading assignment1-phase1.oir (1081548400 bytes).
+Jun 15, 2026 7:30:38 PM com.oirviewer.service.AppLogger publish
+SEVERE: Failed to parse assignment1-phase1.oir.
+java.lang.OutOfMemoryError: Unable to allocate 1081548400 bytes
+	at java.base/jdk.internal.misc.Unsafe.allocateMemory(Unsafe.java:632)
+	at java.base/java.nio.DirectByteBuffer.<init>(DirectByteBuffer.java:115)
+	at java.base/java.nio.ByteBuffer.allocateDirect(ByteBuffer.java:360)
+	at java.base/sun.nio.ch.Util.getTemporaryDirectBuffer(Util.java:242)
+	at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:303)
+	at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:283)
+	at java.base/sun.nio.ch.FileChannelImpl.read(FileChannelImpl.java:234)
+	at java.base/sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:74)
+	at java.base/sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:103)
+	at java.base/java.nio.file.Files.read(Files.java:3224)
+	at java.base/java.nio.file.Files.readAllBytes(Files.java:3275)
+	at com.oirviewer.parser.OirParser.parse(OirParser.java:37)
+	at com.oirviewer.ui.MainView$1.call(MainView.java:308)
+	at com.oirviewer.ui.MainView$1.call(MainView.java:1)
+	at javafx.graphics@21/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+Jun 15, 2026 7:31:31 PM com.oirviewer.service.AppLogger publish
+INFO: Application started.
+Jun 15, 2026 7:31:48 PM com.oirviewer.service.AppLogger publish
+INFO: Reading assignment1-phase1.oir (1081548400 bytes).
+Jun 15, 2026 7:31:48 PM com.oirviewer.service.AppLogger publish
+SEVERE: Failed to parse assignment1-phase1.oir.
+java.lang.OutOfMemoryError: Unable to allocate 1081548400 bytes
+	at java.base/jdk.internal.misc.Unsafe.allocateMemory(Unsafe.java:632)
+	at java.base/java.nio.DirectByteBuffer.<init>(DirectByteBuffer.java:115)
+	at java.base/java.nio.ByteBuffer.allocateDirect(ByteBuffer.java:360)
+	at java.base/sun.nio.ch.Util.getTemporaryDirectBuffer(Util.java:242)
+	at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:303)
+	at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:283)
+	at java.base/sun.nio.ch.FileChannelImpl.read(FileChannelImpl.java:234)
+	at java.base/sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:74)
+	at java.base/sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:103)
+	at java.base/java.nio.file.Files.read(Files.java:3224)
+	at java.base/java.nio.file.Files.readAllBytes(Files.java:3275)
+	at com.oirviewer.parser.OirParser.parse(OirParser.java:37)
+	at com.oirviewer.ui.MainView$1.call(MainView.java:309)
+	at com.oirviewer.ui.MainView$1.call(MainView.java:1)
+	at javafx.graphics@21/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
