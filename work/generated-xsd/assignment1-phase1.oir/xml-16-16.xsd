@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.olympus.co.jp/fluoview/model/lsmimage" xmlns:tns="http://www.olympus.co.jp/fluoview/model/lsmimage" elementFormDefault="qualified" attributeFormDefault="unqualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oirapp="urn:oirviewer:schema-info" targetNamespace="http://www.olympus.co.jp/fluoview/model/lsmimage" xmlns:tns="http://www.olympus.co.jp/fluoview/model/lsmimage" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Generated from the current OIR XML metadata. The oirapp:metadataElement entries mirror tags currently present in the edited OIR XML.</xs:documentation>
+    <xs:appinfo>
+      <oirapp:metadataElement name="lsmimage:lsmChannel" path="/lsmimage:lsmChannel"/>
+      <oirapp:metadataElement name="commonimage:name" path="/lsmimage:lsmChannel/commonimage:name"/>
+      <oirapp:metadataElement name="commonimage:deviceName" path="/lsmimage:lsmChannel/commonimage:deviceName"/>
+      <oirapp:metadataElement name="lsmimage:laserDataId" path="/lsmimage:lsmChannel/lsmimage:laserDataId"/>
+    </xs:appinfo>
+  </xs:annotation>
   <xs:element name="lsmChannel">
     <xs:complexType mixed="true">
       <xs:sequence>

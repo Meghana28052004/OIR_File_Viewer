@@ -1,4 +1,3 @@
-
 package com.oirviewer.parser;
 
 public class ParseException extends Exception {

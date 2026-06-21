@@ -1,5 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.olympus.co.jp/fluoview/model/lut" xmlns:tns="http://www.olympus.co.jp/fluoview/model/lut" elementFormDefault="qualified" attributeFormDefault="unqualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oirapp="urn:oirviewer:schema-info" targetNamespace="http://www.olympus.co.jp/fluoview/model/lut" xmlns:tns="http://www.olympus.co.jp/fluoview/model/lut" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Generated from the current OIR XML metadata. The oirapp:metadataElement entries mirror tags currently present in the edited OIR XML.</xs:documentation>
+    <xs:appinfo>
+      <oirapp:metadataElement name="lut:LUT" path="/lut:LUT"/>
+      <oirapp:metadataElement name="lut:name" path="/lut:LUT/lut:name"/>
+      <oirapp:metadataElement name="lut:resolution" path="/lut:LUT/lut:resolution"/>
+      <oirapp:metadataElement name="lut:linear" path="/lut:LUT/lut:linear"/>
+      <oirapp:metadataElement name="lut:all" path="/lut:LUT/lut:all"/>
+      <oirapp:metadataElement name="lut:intensity" path="/lut:LUT/lut:all/lut:intensity"/>
+      <oirapp:metadataElement name="lut:contrast" path="/lut:LUT/lut:all/lut:contrast"/>
+      <oirapp:metadataElement name="lut:gamma" path="/lut:LUT/lut:all/lut:gamma"/>
+      <oirapp:metadataElement name="lut:highlight" path="/lut:LUT/lut:all/lut:highlight"/>
+      <oirapp:metadataElement name="lut:shadow" path="/lut:LUT/lut:all/lut:shadow"/>
+      <oirapp:metadataElement name="lut:red" path="/lut:LUT/lut:red"/>
+      <oirapp:metadataElement name="lut:intensity" path="/lut:LUT/lut:red/lut:intensity"/>
+      <oirapp:metadataElement name="lut:contrast" path="/lut:LUT/lut:red/lut:contrast"/>
+      <oirapp:metadataElement name="lut:gamma" path="/lut:LUT/lut:red/lut:gamma"/>
+      <oirapp:metadataElement name="lut:highlight" path="/lut:LUT/lut:red/lut:highlight"/>
+      <oirapp:metadataElement name="lut:shadow" path="/lut:LUT/lut:red/lut:shadow"/>
+      <oirapp:metadataElement name="lut:green" path="/lut:LUT/lut:green"/>
+      <oirapp:metadataElement name="lut:intensity" path="/lut:LUT/lut:green/lut:intensity"/>
+      <oirapp:metadataElement name="lut:contrast" path="/lut:LUT/lut:green/lut:contrast"/>
+      <oirapp:metadataElement name="lut:gamma" path="/lut:LUT/lut:green/lut:gamma"/>
+      <oirapp:metadataElement name="lut:highlight" path="/lut:LUT/lut:green/lut:highlight"/>
+      <oirapp:metadataElement name="lut:shadow" path="/lut:LUT/lut:green/lut:shadow"/>
+      <oirapp:metadataElement name="lut:blue" path="/lut:LUT/lut:blue"/>
+      <oirapp:metadataElement name="lut:intensity" path="/lut:LUT/lut:blue/lut:intensity"/>
+      <oirapp:metadataElement name="lut:contrast" path="/lut:LUT/lut:blue/lut:contrast"/>
+      <oirapp:metadataElement name="lut:gamma" path="/lut:LUT/lut:blue/lut:gamma"/>
+      <oirapp:metadataElement name="lut:highlight" path="/lut:LUT/lut:blue/lut:highlight"/>
+      <oirapp:metadataElement name="lut:shadow" path="/lut:LUT/lut:blue/lut:shadow"/>
+      <oirapp:metadataElement name="lut:alpha" path="/lut:LUT/lut:alpha"/>
+      <oirapp:metadataElement name="lut:intensity" path="/lut:LUT/lut:alpha/lut:intensity"/>
+      <oirapp:metadataElement name="lut:contrast" path="/lut:LUT/lut:alpha/lut:contrast"/>
+      <oirapp:metadataElement name="lut:gamma" path="/lut:LUT/lut:alpha/lut:gamma"/>
+      <oirapp:metadataElement name="lut:highlight" path="/lut:LUT/lut:alpha/lut:highlight"/>
+      <oirapp:metadataElement name="lut:shadow" path="/lut:LUT/lut:alpha/lut:shadow"/>
+      <oirapp:metadataElement name="lut:data" path="/lut:LUT/lut:data"/>
+    </xs:appinfo>
+  </xs:annotation>
   <xs:element name="LUT">
     <xs:complexType mixed="true">
       <xs:sequence>

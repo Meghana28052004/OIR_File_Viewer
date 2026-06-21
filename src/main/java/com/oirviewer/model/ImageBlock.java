@@ -1,4 +1,3 @@
-
 package com.oirviewer.model;
 
 import javafx.scene.image.Image;

@@ -101,7 +101,8 @@ final class XmlBlockExtractor {
             }
         }
         return StandardCharsets.UTF_8;
-    }   
+    }
+
     private static int findXmlDocumentEnd(String text, int position) {
         int rootStart = findRootStart(text, position);
         if (rootStart < 0) {
@@ -274,5 +275,3 @@ final class XmlBlockExtractor {
     private record ExtractedXml(Charset charset, String text, int byteLength) {
     }
 }
-
- 

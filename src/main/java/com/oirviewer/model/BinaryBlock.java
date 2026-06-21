@@ -1,4 +1,3 @@
-
 package com.oirviewer.model;
 
 public class BinaryBlock {

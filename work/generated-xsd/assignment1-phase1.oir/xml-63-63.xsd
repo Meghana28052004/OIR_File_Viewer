@@ -1,5 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.olympus.co.jp/fluoview/model/lsmframe" xmlns:tns="http://www.olympus.co.jp/fluoview/model/lsmframe" elementFormDefault="qualified" attributeFormDefault="unqualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oirapp="urn:oirviewer:schema-info" targetNamespace="http://www.olympus.co.jp/fluoview/model/lsmframe" xmlns:tns="http://www.olympus.co.jp/fluoview/model/lsmframe" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Generated from the current OIR XML metadata. The oirapp:metadataElement entries mirror tags currently present in the edited OIR XML.</xs:documentation>
+    <xs:appinfo>
+      <oirapp:metadataElement name="lsmframe:frameProperties" path="/lsmframe:frameProperties"/>
+      <oirapp:metadataElement name="commonframe:general" path="/lsmframe:frameProperties/commonframe:general"/>
+      <oirapp:metadataElement name="base:name" path="/lsmframe:frameProperties/commonframe:general/base:name"/>
+      <oirapp:metadataElement name="base:creationDateTime" path="/lsmframe:frameProperties/commonframe:general/base:creationDateTime"/>
+      <oirapp:metadataElement name="commonframe:imageDefinition" path="/lsmframe:frameProperties/commonframe:imageDefinition"/>
+      <oirapp:metadataElement name="base:colorType" path="/lsmframe:frameProperties/commonframe:imageDefinition/base:colorType"/>
+      <oirapp:metadataElement name="base:width" path="/lsmframe:frameProperties/commonframe:imageDefinition/base:width"/>
+      <oirapp:metadataElement name="base:height" path="/lsmframe:frameProperties/commonframe:imageDefinition/base:height"/>
+      <oirapp:metadataElement name="base:depth" path="/lsmframe:frameProperties/commonframe:imageDefinition/base:depth"/>
+      <oirapp:metadataElement name="base:bitCounts" path="/lsmframe:frameProperties/commonframe:imageDefinition/base:bitCounts"/>
+      <oirapp:metadataElement name="commonframe:channelImageDefinition" path="/lsmframe:frameProperties/commonframe:channelImageDefinition"/>
+      <oirapp:metadataElement name="commonframe:bitCounts" path="/lsmframe:frameProperties/commonframe:channelImageDefinition/commonframe:bitCounts"/>
+      <oirapp:metadataElement name="commonframe:axisValue" path="/lsmframe:frameProperties/commonframe:axisValue"/>
+      <oirapp:metadataElement name="commonframe:axisType" path="/lsmframe:frameProperties/commonframe:axisValue/commonframe:axisType"/>
+      <oirapp:metadataElement name="commonframe:position" path="/lsmframe:frameProperties/commonframe:axisValue/commonframe:position"/>
+      <oirapp:metadataElement name="commonframe:stimulationRegion" path="/lsmframe:frameProperties/commonframe:stimulationRegion"/>
+      <oirapp:metadataElement name="roi:ROI" path="/lsmframe:frameProperties/commonframe:stimulationRegion/roi:ROI"/>
+      <oirapp:metadataElement name="roi:roiType" path="/lsmframe:frameProperties/commonframe:stimulationRegion/roi:ROI/roi:roiType"/>
+      <oirapp:metadataElement name="roi:transmissivity" path="/lsmframe:frameProperties/commonframe:stimulationRegion/roi:ROI/roi:transmissivity"/>
+      <oirapp:metadataElement name="lsmframe:acquisitionValue" path="/lsmframe:frameProperties/lsmframe:acquisitionValue"/>
+      <oirapp:metadataElement name="lsmframe:pmt" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:pmt"/>
+      <oirapp:metadataElement name="lsmparam:voltage" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:pmt/lsmparam:voltage"/>
+      <oirapp:metadataElement name="lsmparam:offset" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:pmt/lsmparam:offset"/>
+      <oirapp:metadataElement name="lsmparam:gain" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:pmt/lsmparam:gain"/>
+      <oirapp:metadataElement name="lsmframe:laser" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser"/>
+      <oirapp:metadataElement name="commonparam:power" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:power"/>
+      <oirapp:metadataElement name="commonparam:transmissivity" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:transmissivity"/>
+      <oirapp:metadataElement name="commonparam:alignment" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment"/>
+      <oirapp:metadataElement name="commonparam:activeAutoAlignment" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:activeAutoAlignment"/>
+      <oirapp:metadataElement name="commonparam:shiftXOffset" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:shiftXOffset"/>
+      <oirapp:metadataElement name="commonparam:shiftYOffset" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:shiftYOffset"/>
+      <oirapp:metadataElement name="commonparam:tiltXOffset" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:tiltXOffset"/>
+      <oirapp:metadataElement name="commonparam:tiltYOffset" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:tiltYOffset"/>
+      <oirapp:metadataElement name="commonparam:shiftXPosition" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:shiftXPosition"/>
+      <oirapp:metadataElement name="commonparam:shiftYPosition" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:shiftYPosition"/>
+      <oirapp:metadataElement name="commonparam:tiltXPosition" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:tiltXPosition"/>
+      <oirapp:metadataElement name="commonparam:tiltYPosition" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:laser/commonparam:alignment/commonparam:tiltYPosition"/>
+      <oirapp:metadataElement name="lsmframe:zPosition" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:zPosition"/>
+      <oirapp:metadataElement name="lsmframe:zBase" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:zBase"/>
+      <oirapp:metadataElement name="lsmframe:xPan" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:xPan"/>
+      <oirapp:metadataElement name="lsmframe:yPan" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:yPan"/>
+      <oirapp:metadataElement name="lsmframe:rotation" path="/lsmframe:frameProperties/lsmframe:acquisitionValue/lsmframe:rotation"/>
+    </xs:appinfo>
+  </xs:annotation>
   <xs:element name="frameProperties">
     <xs:complexType mixed="true">
       <xs:sequence>

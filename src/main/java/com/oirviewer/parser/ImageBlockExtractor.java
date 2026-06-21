@@ -151,7 +151,7 @@ final class ImageBlockExtractor {
         }
         return null;
     }
-    
+
     private static Dimensions readDimensions(byte[] imageBytes) {
         try {
             BufferedImage image = ImageIO.read(new ByteArrayInputStream(imageBytes));

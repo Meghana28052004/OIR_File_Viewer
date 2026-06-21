@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.olympus.co.jp/fluoview/model/base" xmlns:tns="http://www.olympus.co.jp/fluoview/model/base" elementFormDefault="qualified" attributeFormDefault="unqualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oirapp="urn:oirviewer:schema-info" targetNamespace="http://www.olympus.co.jp/fluoview/model/base" xmlns:tns="http://www.olympus.co.jp/fluoview/model/base" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Generated from the current OIR XML metadata. The oirapp:metadataElement entries mirror tags currently present in the edited OIR XML.</xs:documentation>
+    <xs:appinfo>
+      <oirapp:metadataElement name="base:imageDefinition" path="/base:imageDefinition"/>
+      <oirapp:metadataElement name="base:colorType" path="/base:imageDefinition/base:colorType"/>
+      <oirapp:metadataElement name="base:width" path="/base:imageDefinition/base:width"/>
+      <oirapp:metadataElement name="base:height" path="/base:imageDefinition/base:height"/>
+      <oirapp:metadataElement name="base:depth" path="/base:imageDefinition/base:depth"/>
+      <oirapp:metadataElement name="base:bitCounts" path="/base:imageDefinition/base:bitCounts"/>
+    </xs:appinfo>
+  </xs:annotation>
   <xs:element name="imageDefinition">
     <xs:complexType mixed="true">
       <xs:sequence>

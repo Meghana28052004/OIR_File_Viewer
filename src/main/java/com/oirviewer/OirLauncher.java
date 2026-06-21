@@ -1,4 +1,3 @@
-
 package com.oirviewer;
 
 public final class OirLauncher {

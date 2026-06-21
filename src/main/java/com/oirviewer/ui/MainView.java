@@ -20,6 +20,7 @@ import javafx.geometry.Orientation;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -163,6 +164,8 @@ public class MainView {
         applyValueButton.setOnAction(event -> applySelectedValue());
         Button addTagButton = new Button("Add Tag");
         addTagButton.setOnAction(event -> addTagToSelectedElement());
+        Button removeTagButton = new Button("Remove Selected Tag");
+        removeTagButton.setOnAction(event -> removeSelectedTag());
 
         GridPane editor = new GridPane();
         editor.setHgap(8);
@@ -177,6 +180,7 @@ public class MainView {
         editor.add(new Label("Text"), 0, 4);
         editor.add(newTagValueField, 1, 4);
         editor.add(addTagButton, 1, 5);
+        editor.add(removeTagButton, 1, 6);
         GridPane.setHgrow(selectedValueArea, Priority.ALWAYS);
         GridPane.setHgrow(newTagNameField, Priority.ALWAYS);
         GridPane.setHgrow(newTagValueField, Priority.ALWAYS);
@@ -1020,39 +1024,83 @@ public class MainView {
             return;
         }
         Set<String> allowedChildren = allowedChildNames(parent);
-        if (allowedChildren.isEmpty()) {
-            showError("Tag not allowed",
-                    "The selected XML element <" + parent.getNodeName() + "> is a leaf/value element in this OIR schema."
-                            + System.lineSeparator()
-                            + "Select a parent container element, such as <commonframe:general> or <commonframe:imageDefinition>, then add one of its allowed child tags.");
-            logger.warn("Rejected new XML tag <" + tagName + "> because parent <" + parent.getNodeName() + "> has no allowed child tags.");
-            return;
-        }
-        if (!allowedChildren.contains(tagName)) {
-            showError("Tag not allowed",
-                    "The tag <" + tagName + "> is not allowed under <" + parent.getNodeName() + "> based on the generated OIR schema."
-                            + System.lineSeparator()
-                            + "Allowed examples: " + compact(String.join(", ", allowedChildren)));
-            logger.warn("Rejected new XML tag <" + tagName + "> because it is not in generated allowed-child schema for <" + parent.getNodeName() + ">.");
+        boolean schemaKnownTag = allowedChildren.contains(tagName);
+        if (!confirmAddTag(parent, tagName, schemaKnownTag, allowedChildren)) {
+            logger.info("User cancelled adding XML tag <" + tagName + "> under <" + parent.getNodeName() + ">.");
             return;
         }
         XmlBlock block = item.getValue().block();
-        if (schemaFor(block) == null) {
-            showError("XSD unavailable", "The app could not create an XSD for this XML block. The tag was not added.");
-            logger.warn("Rejected new XML tag <" + tagName + "> because no generated or loaded XSD is available.");
-            return;
-        }
         Document document = block.document();
         Element child = xmlService.addChildElement(document, parent, tagName, newTagValueField.getText());
+        if (!refreshSchemaFor(block)) {
+            parent.removeChild(child);
+            return;
+        }
         if (!validateEditedXmlIfXsdLoaded(block, "New XML tag <" + tagName + "> is not valid against the loaded XSD.")) {
             parent.removeChild(child);
+            refreshSchemaFor(block);
             return;
         }
         rebuildXmlTree(block);
         frameChannelSummary.setText(buildFrameChannelSummary());
-        logger.info("Added XML tag <" + tagName + "> in " + block.id() + ".");
+        logger.info("Added XML tag <" + tagName + "> in " + block.id() + " and updated its XSD.");
         newTagNameField.clear();
         newTagValueField.clear();
+    }
+
+    private void removeSelectedTag() {
+        TreeItem<XmlNodeRef> item = xmlTree.getSelectionModel().getSelectedItem();
+        if (item == null || item.getValue() == null) {
+            showInfo("Select an XML tag to remove.");
+            return;
+        }
+        Element element = resolveRemovableElement(item.getValue().node());
+        if (element == null) {
+            showError("Cannot remove tag", "Select a removable XML element. Root elements and attributes cannot be removed here.");
+            return;
+        }
+        XmlBlock block = item.getValue().block();
+        if (!confirm("Remove XML tag?",
+                "Remove <" + element.getNodeName() + "> from the OIR XML metadata and update the XSD file also?")) {
+            logger.info("User cancelled removing XML tag <" + element.getNodeName() + ">.");
+            return;
+        }
+        Node parent = element.getParentNode();
+        Node nextSibling = element.getNextSibling();
+        xmlService.removeElement(element);
+        if (!refreshSchemaFor(block)) {
+            parent.insertBefore(element, nextSibling);
+            return;
+        }
+        if (!validateEditedXmlIfXsdLoaded(block, "Removed XML tag <" + element.getNodeName() + "> is not valid against the loaded XSD.")) {
+            parent.insertBefore(element, nextSibling);
+            refreshSchemaFor(block);
+            return;
+        }
+        rebuildXmlTree(block);
+        readableMetadata.setText(buildReadableMetadata(block));
+        frameChannelSummary.setText(buildFrameChannelSummary());
+        logger.info("Removed XML tag <" + element.getNodeName() + "> from " + block.id() + " and updated its XSD.");
+    }
+
+    private boolean confirmAddTag(Element parent, String tagName, boolean schemaKnownTag, Set<String> allowedChildren) {
+        String message;
+        if (schemaKnownTag) {
+            message = "The tag <" + tagName + "> is known under <" + parent.getNodeName() + ">."
+                    + System.lineSeparator()
+                    + "Do you confirm this is the proper tag to add to the OIR XML and XSD?";
+        } else if (allowedChildren.isEmpty()) {
+            message = "The selected element <" + parent.getNodeName() + "> has no known child tags in the current OIR schema."
+                    + System.lineSeparator()
+                    + "If you confirm, the app will add <" + tagName + "> to the OIR XML and regenerate the XSD with this tag.";
+        } else {
+            message = "The tag <" + tagName + "> is not currently listed under <" + parent.getNodeName() + ">."
+                    + System.lineSeparator()
+                    + "Known child examples: " + compact(String.join(", ", allowedChildren))
+                    + System.lineSeparator()
+                    + "If you confirm this is a proper tag, the app will add it to the OIR XML and regenerate the XSD.";
+        }
+        return confirm("Confirm XML tag", message);
     }
 
     private void updateNewTagPrompt(Node selectedNode) {
@@ -1124,6 +1172,19 @@ public class MainView {
         }
         Node parent = node.getParentNode();
         return parent != null && parent.getNodeType() == Node.ELEMENT_NODE ? (Element) parent : null;
+    }
+
+    private Element resolveRemovableElement(Node node) {
+        Element element;
+        if (node.getNodeType() == Node.ELEMENT_NODE) {
+            element = (Element) node;
+        } else if (node.getNodeType() == Node.TEXT_NODE && node.getParentNode() != null
+                && node.getParentNode().getNodeType() == Node.ELEMENT_NODE) {
+            element = (Element) node.getParentNode();
+        } else {
+            return null;
+        }
+        return element == element.getOwnerDocument().getDocumentElement() ? null : element;
     }
 
     private boolean hasElementChild(Node node) {
@@ -1231,6 +1292,39 @@ public class MainView {
         return generatedXsdPaths.get(block);
     }
 
+    private boolean refreshSchemaFor(XmlBlock block) {
+        try {
+            Path schemaPath = schemaFor(block);
+            if (schemaPath == null) {
+                schemaPath = generatedSchemaPathFor(block);
+                generatedXsdPaths.put(block, schemaPath);
+            }
+            xmlService.generatePermissiveSchema(block.document(), schemaPath);
+            if (!manualXsdLoaded) {
+                currentXsdPath = schemaPath;
+                xsdLabel.setText("Generated XSDs: " + generatedXsdPaths.size());
+            } else {
+                xsdLabel.setText("XSD updated: " + schemaPath.getFileName());
+            }
+            logger.info("Updated XSD " + schemaPath + " from edited XML metadata.");
+            return true;
+        } catch (IOException ex) {
+            logger.error("Unable to update XSD after XML structure change.", ex);
+            showError("XSD update failed", ex.getMessage());
+            return false;
+        }
+    }
+
+    private Path generatedSchemaPathFor(XmlBlock block) {
+        String fileName = currentFile == null ? "oir-file" : sanitizeFileName(currentFile.path().getFileName().toString());
+        int index = currentFile == null ? 1 : currentFile.xmlBlocks().indexOf(block) + 1;
+        if (index < 1) {
+            index = 1;
+        }
+        Path outputDir = Path.of("work", "generated-xsd", fileName);
+        return outputDir.resolve("%s-%02d.xsd".formatted(block.id().toLowerCase(Locale.ROOT), index));
+    }
+
     private void generateAndLoadXsdFiles() {
         generatedXsdPaths.clear();
         manualXsdLoaded = false;
@@ -1243,8 +1337,9 @@ public class MainView {
             Path outputDir = Path.of("work", "generated-xsd", sanitizeFileName(currentFile.path().getFileName().toString()));
             int index = 1;
             for (XmlBlock block : currentFile.xmlBlocks()) {
-                Path schemaPath = outputDir.resolve("%s-%02d.xsd".formatted(block.id().toLowerCase(Locale.ROOT), index++));
+                Path schemaPath = outputDir.resolve("%s-%02d.xsd".formatted(block.id().toLowerCase(Locale.ROOT), index));
                 generatedXsdPaths.put(block, xmlService.generatePermissiveSchema(block.document(), schemaPath));
+                index++;
             }
             currentXsdPath = generatedXsdPaths.get(currentFile.xmlBlocks().get(0));
             xsdLabel.setText("Generated XSDs: " + generatedXsdPaths.size());
@@ -1326,6 +1421,13 @@ public class MainView {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    private boolean confirm(String header, String message) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message, ButtonType.YES, ButtonType.NO);
+        alert.initOwner(stage);
+        alert.setHeaderText(header);
+        return alert.showAndWait().filter(ButtonType.YES::equals).isPresent();
     }
 
     private void showError(String header, String message) {

@@ -3,6 +3,7 @@ package com.oirviewer.service;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
 
 import javax.xml.XMLConstants;
 import javax.xml.transform.OutputKeys;
@@ -18,6 +19,8 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
@@ -51,6 +54,14 @@ public class XmlMetadataService {
         return child;
     }
 
+    public void removeElement(Element element) {
+        Node parent = element.getParentNode();
+        if (parent == null) {
+            throw new IllegalArgumentException("Cannot remove an XML element without a parent.");
+        }
+        parent.removeChild(element);
+    }
+
     public String validate(Document document, Path xsdPath) {
         try {
             SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
@@ -73,6 +84,7 @@ public class XmlMetadataService {
         StringBuilder schema = new StringBuilder();
         schema.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>").append(System.lineSeparator());
         schema.append("<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"");
+        schema.append(" xmlns:oirapp=\"urn:oirviewer:schema-info\"");
         if (namespace != null && !namespace.isBlank()) {
             schema.append(" targetNamespace=\"").append(escapeXml(namespace)).append("\"");
             schema.append(" xmlns:tns=\"").append(escapeXml(namespace)).append("\"");
@@ -80,6 +92,7 @@ public class XmlMetadataService {
             schema.append(" attributeFormDefault=\"unqualified\"");
         }
         schema.append(">").append(System.lineSeparator());
+        appendKnownElementAnnotation(root, schema);
         schema.append("  <xs:element name=\"").append(escapeXml(localName)).append("\">").append(System.lineSeparator());
         schema.append("    <xs:complexType mixed=\"true\">").append(System.lineSeparator());
         schema.append("      <xs:sequence>").append(System.lineSeparator());
@@ -93,6 +106,41 @@ public class XmlMetadataService {
         Files.createDirectories(outputPath.getParent());
         Files.writeString(outputPath, schema.toString(), StandardCharsets.UTF_8);
         return outputPath;
+    }
+
+    private void appendKnownElementAnnotation(Element root, StringBuilder schema) {
+        Set<String> elementPaths = new LinkedHashSet<>();
+        collectElementPaths(root, "/" + root.getNodeName(), elementPaths);
+        schema.append("  <xs:annotation>").append(System.lineSeparator());
+        schema.append("    <xs:documentation>")
+                .append("Generated from the current OIR XML metadata. ")
+                .append("The oirapp:metadataElement entries mirror tags currently present in the edited OIR XML.")
+                .append("</xs:documentation>").append(System.lineSeparator());
+        schema.append("    <xs:appinfo>").append(System.lineSeparator());
+        for (String path : elementPaths) {
+            String name = path.substring(path.lastIndexOf('/') + 1);
+            schema.append("      <oirapp:metadataElement name=\"")
+                    .append(escapeXml(name))
+                    .append("\" path=\"")
+                    .append(escapeXml(path))
+                    .append("\"/>")
+                    .append(System.lineSeparator());
+        }
+        schema.append("    </xs:appinfo>").append(System.lineSeparator());
+        schema.append("  </xs:annotation>").append(System.lineSeparator());
+    }
+
+    private void collectElementPaths(Node node, String path, Set<String> elementPaths) {
+        if (node.getNodeType() == Node.ELEMENT_NODE) {
+            elementPaths.add(path);
+        }
+        NodeList children = node.getChildNodes();
+        for (int i = 0; i < children.getLength(); i++) {
+            Node child = children.item(i);
+            if (child.getNodeType() == Node.ELEMENT_NODE) {
+                collectElementPaths(child, path + "/" + child.getNodeName(), elementPaths);
+            }
+        }
     }
 
     private String escapeXml(String value) {

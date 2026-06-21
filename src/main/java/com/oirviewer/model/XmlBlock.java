@@ -1,4 +1,3 @@
-
 package com.oirviewer.model;
 
 import org.w3c.dom.Document;

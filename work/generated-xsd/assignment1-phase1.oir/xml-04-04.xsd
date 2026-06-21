@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.olympus.co.jp/fluoview/model/annotation" xmlns:tns="http://www.olympus.co.jp/fluoview/model/annotation" elementFormDefault="qualified" attributeFormDefault="unqualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:oirapp="urn:oirviewer:schema-info" targetNamespace="http://www.olympus.co.jp/fluoview/model/annotation" xmlns:tns="http://www.olympus.co.jp/fluoview/model/annotation" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Generated from the current OIR XML metadata. The oirapp:metadataElement entries mirror tags currently present in the edited OIR XML.</xs:documentation>
+    <xs:appinfo>
+      <oirapp:metadataElement name="annotation:annotationStore" path="/annotation:annotationStore"/>
+      <oirapp:metadataElement name="annotation:annotations" path="/annotation:annotationStore/annotation:annotations"/>
+      <oirapp:metadataElement name="annotation:auxiliaries" path="/annotation:annotationStore/annotation:auxiliaries"/>
+    </xs:appinfo>
+  </xs:annotation>
   <xs:element name="annotationStore">
     <xs:complexType mixed="true">
       <xs:sequence>
